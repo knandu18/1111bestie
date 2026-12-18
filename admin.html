@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Matchmaking desk · 11:11 bestie</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Google+Sans+Flex&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=20">
+  <link rel="stylesheet" href="admin.css?v=1">
+</head>
+<body class="flow-page admin">
+  <header class="nav">
+    <a class="logo" href="index.html" aria-label="11:11 bestie, home">
+      <span class="logo-led"><svg viewBox="0 0 60 20" data-seg="11:11" data-h="16" aria-hidden="true"></svg></span>
+      <span class="logo-word">desk</span>
+    </a>
+    <button class="flow-out" type="button" data-logout hidden>Log out</button>
+  </header>
+
+  <main class="desk" id="main">
+    <section data-view="loading">
+      <p class="flow-lede" data-loading-msg>One sec…</p>
+    </section>
+
+    <section data-view="login" hidden>
+      <h1>Matchmaking desk</h1>
+      <p class="flow-lede">Log in with your secret key. Only team members can use this page.</p>
+      <form class="flow-form narrow" data-login autocomplete="on" novalidate>
+        <input class="vh" type="text" name="username" autocomplete="username" value="1111bestie" tabindex="-1" aria-hidden="true">
+        <div class="field">
+          <label for="key">Your secret key</label>
+          <input id="key" type="password" name="password" autocomplete="current-password" autocapitalize="characters" spellcheck="false" required>
+          <p class="err" data-login-err hidden></p>
+        </div>
+        <button class="btn btn-ink btn-big" type="submit">Log in</button>
+      </form>
+    </section>
+
+    <section data-view="denied" hidden>
+      <h1>Not on the team yet.</h1>
+      <p class="flow-lede">This account isn't a team member. Its account ID is <code data-my-id></code>. Ask the owner to add it.</p>
+    </section>
+
+    <section data-view="desk" hidden>
+      <div class="desk-head">
+        <div>
+          <h1>Matchmaking desk</h1>
+          <p class="flow-lede" data-slot-line></p>
+        </div>
+        <div class="slot-pick" role="group" aria-label="Which 11:11">
+          <button class="chip-btn" type="button" data-slot="0"></button>
+          <button class="chip-btn" type="button" data-slot="1"></button>
+          <button class="chip-btn" type="button" data-refresh>Refresh</button>
+        </div>
+      </div>
+
+      <div class="desk-grid">
+        <div class="col">
+          <h2 class="col-title">Waiting <span data-count></span></h2>
+          <p class="hint" data-hint>Pick someone, then pick who they should meet. Best fits rise to the top, same city first.</p>
+          <ul class="people" data-people></ul>
+        </div>
+
+        <div class="col pair" data-pair hidden>
+          <h2 class="col-title">This pair</h2>
+          <div class="pair-cards" data-pair-cards></div>
+          <div class="field">
+            <label for="reasons">Why you two (one per line, both people see this)</label>
+            <textarea id="reasons" rows="4" data-reasons></textarea>
+          </div>
+          <div class="field">
+            <label for="a-wish">First person's wish (shown to the second)</label>
+            <input id="a-wish" type="text" data-a-wish>
+          </div>
+          <div class="field">
+            <label for="b-wish">Second person's wish (shown to the first)</label>
+            <input id="b-wish" type="text" data-b-wish>
+          </div>
+          <p class="err" data-pair-err hidden></p>
+          <div class="flow-actions">
+            <button class="btn btn-ink btn-big" type="button" data-make>Match them at this 11:11</button>
+            <button class="btn btn-line" type="button" data-clear>Clear</button>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="col-title sec-gap">Matched for this 11:11</h2>
+      <ul class="made" data-made></ul>
+
+      <h2 class="col-title sec-gap">Reports</h2>
+      <ul class="made" data-reports></ul>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+  <script src="config.js?v=1"></script>
+  <script src="sb.js?v=1"></script>
+  <script src="common.js?v=5"></script>
+  <script src="admin.js?v=1"></script>
+</body>
+</html>

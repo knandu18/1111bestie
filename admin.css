@@ -1,0 +1,32 @@
+/* Matchmaking desk (team only) */
+.desk { max-width: 1240px; margin-inline: auto; padding: 16px var(--pad) 64px; }
+.desk h1 { font-size: clamp(30px, 5vw, 42px); }
+.narrow { max-width: 440px; }
+.desk-head { display: flex; flex-wrap: wrap; gap: 16px; align-items: end; justify-content: space-between; }
+.slot-pick { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip-btn { min-height: 44px; padding: 8px 16px; border-radius: 999px; border: 2px solid var(--ink); background: var(--white); font-weight: 600; cursor: pointer; }
+.chip-btn.on { background: var(--ink); color: var(--white); }
+.desk-grid { display: grid; gap: 28px; margin-top: 28px; }
+@media (min-width: 900px) { .desk-grid { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: start; } .pair { position: sticky; top: 80px; } }
+.col-title { font-family: var(--serif); font-weight: 500; font-size: 24px; max-width: none; }
+.sec-gap { margin-top: 44px; }
+.hint { color: var(--mute); font-size: 15px; margin: 6px 0 12px; }
+.people, .made { list-style: none; display: grid; gap: 12px; }
+.person { padding: 16px; background: var(--white); border: 2px solid var(--ink); border-radius: 18px; display: grid; gap: 10px; }
+.p-head { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: baseline; }
+.p-head b { font-family: var(--serif); font-weight: 500; font-size: 19px; }
+.p-meta { color: var(--mute); font-size: 14px; }
+.p-score { margin-left: auto; font-size: 13px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: var(--bg-2); }
+.p-answers { display: grid; gap: 4px; font-size: 14px; margin: 0; }
+.p-answers div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+.p-answers dt { color: var(--mute); }
+.p-answers dd { margin: 0; font-weight: 600; }
+.person .btn { justify-self: start; }
+.pair { padding: 18px; background: var(--bg-2); border-radius: 22px; display: grid; gap: 16px; }
+.pair-cards { display: grid; gap: 12px; }
+.pair textarea, .pair input[type="text"] { width: 100%; padding: 12px 14px; font: 16px/1.45 var(--sans); color: var(--ink); background: var(--white); border: 2px solid var(--ink); border-radius: 14px; }
+.made-row { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; padding: 14px 16px; background: var(--white); border-radius: 16px; border: 1.5px solid var(--line); }
+.made-row > span:first-child { font-weight: 600; }
+.made-row .btn { margin-left: auto; min-height: 40px; }
+.chatlog { width: 100%; margin: 8px 0 0; padding-left: 18px; font-size: 14px; display: grid; gap: 4px; }
+code { font-size: 14px; background: var(--white); padding: 2px 6px; border-radius: 6px; overflow-wrap: anywhere; }

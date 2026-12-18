@@ -49,8 +49,13 @@
   <main class="flow" id="main">
     <p class="flow-steps" data-steps aria-live="polite"></p>
 
+    <!-- 0. LOADING -->
+    <section class="screen" data-screen="loading">
+      <p class="flow-lede" data-loading-msg>One sec…</p>
+    </section>
+
     <!-- 1. START -->
-    <section class="screen" data-screen="start">
+    <section class="screen" data-screen="start" hidden>
       <svg class="flow-heart" viewBox="0 0 40 36" aria-hidden="true"><use href="#heart"/></svg>
       <h1>Your wish starts here.</h1>
       <p class="flow-lede">No phone number. No email. You get a secret key instead, and it's the only way back into your account.</p>
@@ -75,6 +80,7 @@
           <input type="checkbox" id="saved-key" required>
           <span>I've saved my key somewhere safe.</span>
         </label>
+        <p class="err" data-key-err hidden></p>
         <button class="btn btn-ink btn-big" type="submit">Continue</button>
       </form>
     </section>
@@ -88,7 +94,7 @@
         <div class="field">
           <label for="login-key">Your secret key</label>
           <input id="login-key" type="password" name="password" autocomplete="current-password" autocapitalize="characters" autocorrect="off" spellcheck="false" required>
-          <p class="err" data-login-err hidden>That doesn't look like a key. It's 24 letters and numbers.</p>
+          <p class="err" data-login-err hidden></p>
         </div>
         <button class="btn btn-ink btn-big" type="submit">Log in</button>
         <button class="flow-link" type="button" data-go="start">Back</button>
@@ -127,6 +133,7 @@
           </label>
           <p class="err" data-age-err hidden>You need to be 18 or older to join.</p>
         </div>
+        <p class="err" data-setup-err hidden></p>
         <button class="btn btn-ink btn-big" type="submit">Continue to the 11 questions</button>
       </form>
     </section>
@@ -145,6 +152,7 @@
           <p class="quiz-count" data-quiz-count>Question 1 of 11</p>
         </div>
       </div>
+      <p class="err" data-wish-err hidden></p>
     </section>
 
     <!-- 5. WISH LOCKED -->
@@ -155,9 +163,8 @@
       <div class="panel" role="timer" aria-live="off" data-done-panel>
         <svg viewBox="0 0 400 100" data-seg="--:--:--" data-h="84" data-done-count></svg>
       </div>
-      <p class="flow-note">India time. Your key is your way back in.</p>
+      <p class="flow-note" data-done-msg>India time. Your key is your way back in.</p>
       <button class="flow-link" type="button" data-redo>Change my answers</button>
-      <button class="btn btn-line skip-btn" type="button" data-skip>Preview: skip to 11:11</button>
     </section>
 
     <!-- 6. IT'S 11:11: YOU ARE MATCHED -->
@@ -224,10 +231,12 @@
       </dialog>
     </section>
 
-    <p class="preview-note">Preview: accounts and answers stay on this device for now. Nothing is sent to a server yet.</p>
   </main>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+  <script src="config.js?v=1"></script>
+  <script src="sb.js?v=1"></script>
   <script src="common.js?v=5"></script>
-  <script src="wish.js?v=11"></script>
+  <script src="wish.js?v=21"></script>
 </body>
 </html>
