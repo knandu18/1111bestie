@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Make a wish · 11:11 bestie</title>
+  <meta name="description" content="Create your anonymous key, answer 11 questions, and you are matched at the next 11:11.">
+  <meta name="theme-color" content="#CDD5FF">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Google+Sans+Flex&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=10">
+  <script>document.documentElement.classList.add("js")</script>
+</head>
+<body class="flow-page">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="heart" viewBox="0 0 40 36">
+        <path d="M20 33 C7 24 2.5 16 4.5 9.5 C6.8 2.6 15.6 1.6 20 8.2 C24.4 1.6 33.2 2.6 35.5 9.5 C37.5 16 33 24 20 33Z" fill="#F5B8CF" stroke="#161015" stroke-width="2.2" stroke-linejoin="round"/>
+      </symbol>
+      <g id="person">
+        <circle cx="10" cy="-16" r="17" fill="#FFF3B0" opacity=".7"/>
+        <path d="M-7 0 Q1 1 6 4 L5 21 M2 0 Q10 1 14 4 L13 21" fill="none" stroke="#161015" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M-7 0 Q1 1 6 4 L5 21 M2 0 Q10 1 14 4 L13 21" fill="none" stroke="var(--pants, #5A6BD8)" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="8" cy="24" rx="6" ry="3.2" fill="#161015"/><ellipse cx="16" cy="24" rx="6" ry="3.2" fill="#161015"/>
+        <path d="M-13 3 C-16 -14 -10 -29 0 -31 C10 -29 15 -14 12 3 Z" fill="var(--shirt, #F5B8CF)" stroke="#161015" stroke-width="2.4" stroke-linejoin="round"/>
+        <path d="M-6 -24 L7 -13" stroke="#161015" stroke-width="8" stroke-linecap="round"/>
+        <path d="M-6 -24 L7 -13" stroke="#F5D2B8" stroke-width="4" stroke-linecap="round"/>
+        <rect x="5" y="-24" width="9" height="14" rx="2" fill="#fff" stroke="#161015" stroke-width="2"/>
+        <circle cx="0" cy="-43" r="11.5" fill="#F5D2B8" stroke="#161015" stroke-width="2.4"/>
+        <path d="M-12 -42 C-14 -60 13 -62 12 -45 C7 -51 -3 -52 -12 -42 Z" fill="var(--hair, #161015)" stroke="#161015" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M-11.5 -44 C-16 -34 -15 -25 -9 -21 C-9 -29 -8 -36 -5 -40 Z" fill="var(--hair, #161015)" stroke="#161015" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M3 -43 q2.2 1.6 4.4 0" fill="none" stroke="#161015" stroke-width="1.8" stroke-linecap="round"/>
+        <circle cx="5.5" cy="-38.5" r="2.2" fill="#F2A08A"/>
+      </g>
+    </defs>
+  </svg>
+
+  <header class="nav">
+    <a class="logo" href="index.html" aria-label="11:11 bestie, home">
+      <span class="logo-led"><svg viewBox="0 0 60 20" data-seg="11:11" data-h="16" aria-hidden="true"></svg></span>
+      <span class="logo-word">bestie</span>
+    </a>
+    <button class="flow-out" type="button" data-logout hidden>Log out</button>
+  </header>
+
+  <main class="flow" id="main">
+    <p class="flow-steps" data-steps aria-live="polite"></p>
+
+    <!-- 1. START -->
+    <section class="screen" data-screen="start">
+      <svg class="flow-heart" viewBox="0 0 40 36" aria-hidden="true"><use href="#heart"/></svg>
+      <h1>Your wish starts here.</h1>
+      <p class="flow-lede">No phone number. No email. You get a secret key instead, and it's the only way back into your account.</p>
+      <div class="flow-actions">
+        <button class="btn btn-ink btn-big" type="button" data-go="create">Create my secret key</button>
+        <button class="btn btn-line btn-big" type="button" data-go="login">I already have a key</button>
+      </div>
+    </section>
+
+    <!-- 2. YOUR KEY -->
+    <section class="screen" data-screen="key" hidden>
+      <h1>This is your secret key.</h1>
+      <p class="flow-lede">It's your login. We can't recover it for you, so save it now. Your phone will offer to keep it in your password manager.</p>
+      <div class="keybox">
+        <p class="keybox-words" data-key-words></p>
+        <button class="keybox-copy" type="button" data-copy>Copy key</button>
+      </div>
+      <form class="flow-form" data-keyform autocomplete="on">
+        <input class="vh" type="text" name="username" autocomplete="username" value="1111bestie" tabindex="-1" aria-hidden="true">
+        <input class="vh" type="password" name="password" autocomplete="new-password" tabindex="-1" aria-hidden="true" data-key-input>
+        <label class="check">
+          <input type="checkbox" id="saved-key" required>
+          <span>I've saved my key somewhere safe.</span>
+        </label>
+        <button class="btn btn-ink btn-big" type="submit">Continue</button>
+      </form>
+    </section>
+
+    <!-- 2b. LOG IN -->
+    <section class="screen" data-screen="login" hidden>
+      <h1>Welcome back.</h1>
+      <p class="flow-lede">Paste or type your secret key. If your password manager saved it, it will offer it here.</p>
+      <form class="flow-form" data-loginform autocomplete="on" novalidate>
+        <input class="vh" type="text" name="username" autocomplete="username" value="1111bestie" tabindex="-1" aria-hidden="true">
+        <div class="field">
+          <label for="login-key">Your secret key</label>
+          <input id="login-key" type="password" name="password" autocomplete="current-password" autocapitalize="characters" autocorrect="off" spellcheck="false" required>
+          <p class="err" data-login-err hidden>That doesn't look like a key. It's 24 letters and numbers.</p>
+        </div>
+        <button class="btn btn-ink btn-big" type="submit">Log in</button>
+        <button class="flow-link" type="button" data-go="start">Back</button>
+      </form>
+    </section>
+
+    <!-- 3. THE BASICS -->
+    <section class="screen" data-screen="setup" hidden>
+      <h1>First, the basics.</h1>
+      <p class="flow-lede">These stay private. They only help us find the right person for you.</p>
+      <form class="flow-form" data-setupform novalidate>
+        <fieldset class="field">
+          <legend>Your gender</legend>
+          <div class="choice">
+            <label class="opt"><input type="radio" name="gender" value="woman" required>Woman</label>
+            <label class="opt"><input type="radio" name="gender" value="man">Man</label>
+          </div>
+          <p class="err" data-gender-err hidden>Pick one to continue.</p>
+        </fieldset>
+        <div class="field">
+          <label for="city">Your city</label>
+          <select id="city" required>
+            <option value="">Choose your city</option>
+            <option>Mumbai</option><option>Delhi</option><option>Bengaluru</option><option>Hyderabad</option>
+            <option>Chennai</option><option>Kolkata</option><option>Pune</option><option>Ahmedabad</option>
+            <option>Jaipur</option><option>Lucknow</option><option>Chandigarh</option><option>Kochi</option>
+            <option>Indore</option><option>Goa</option><option value="other">Somewhere else</option>
+          </select>
+          <input id="city-other" type="text" placeholder="Type your city" autocomplete="address-level2" hidden>
+          <p class="err" data-city-err hidden>Tell us your city to continue.</p>
+        </div>
+        <div class="field">
+          <label class="check" for="adult">
+            <input type="checkbox" id="adult" required>
+            <span>I'm 18 or older.</span>
+          </label>
+          <p class="err" data-age-err hidden>You need to be 18 or older to join.</p>
+        </div>
+        <button class="btn btn-ink btn-big" type="submit">Continue to the 11 questions</button>
+      </form>
+    </section>
+
+    <!-- 4. THE 11 QUESTIONS -->
+    <section class="screen" data-screen="questions" hidden>
+      <h1>Answer now. Get matched at the next 11:11.</h1>
+      <div class="quiz" data-quiz>
+        <div class="quiz-top">
+          <span class="quiz-led" aria-hidden="true"><svg viewBox="0 0 60 20" data-seg="11:01" data-h="20" data-quiz-clock></svg></span>
+          <p class="quiz-who"><svg viewBox="0 0 40 36" aria-hidden="true"><use href="#heart"/></svg>delulu asks</p>
+        </div>
+        <div class="quiz-body" data-quiz-body aria-live="polite"></div>
+        <div class="quiz-foot">
+          <button class="quiz-back" type="button" data-back>Back</button>
+          <p class="quiz-count" data-quiz-count>Question 1 of 11</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. WISH LOCKED -->
+    <section class="screen" data-screen="done" hidden>
+      <svg class="flow-heart" viewBox="0 0 40 36" aria-hidden="true"><use href="#heart"/></svg>
+      <h1>Your wish is locked.</h1>
+      <p class="flow-lede">At <b data-done-when>11:11 PM</b>, you are matched. Come back then and say hi.</p>
+      <div class="panel" role="timer" aria-live="off" data-done-panel>
+        <svg viewBox="0 0 400 100" data-seg="--:--:--" data-h="84" data-done-count></svg>
+      </div>
+      <p class="flow-note">India time. Your key is your way back in.</p>
+      <button class="flow-link" type="button" data-redo>Change my answers</button>
+      <button class="btn btn-line skip-btn" type="button" data-skip>Preview: skip to 11:11</button>
+    </section>
+
+    <!-- 6. IT'S 11:11: YOU ARE MATCHED -->
+    <section class="screen" data-screen="match" hidden>
+      <span class="quiz-led match-led" aria-hidden="true"><svg viewBox="0 0 60 20" data-seg="11:11" data-h="22"></svg></span>
+      <h1>It's 11:11. You are matched.</h1>
+      <article class="mcard" aria-label="Your match">
+        <div class="mcard-who">
+          <span class="pfp" aria-hidden="true"><svg viewBox="-30 -70 60 70"><use href="#person" style="--shirt:#B9E06A;--pants:#3C3552;--hair:#4A2E22"/></svg></span>
+          <div>
+            <h2 class="mcard-name" data-m-name>sunflower_seeker</h2>
+            <p class="mcard-meta" data-m-meta></p>
+          </div>
+        </div>
+        <p class="mcard-label">Their wish</p>
+        <p class="mcard-wish" data-m-wish></p>
+        <p class="mcard-label">Why you two</p>
+        <ul class="mcard-why" data-m-why></ul>
+      </article>
+      <div class="flow-actions" data-m-actions>
+        <button class="btn btn-ink btn-big" type="button" data-hi>Say hi</button>
+        <button class="btn btn-line btn-big" type="button" data-pass>Not my vibe</button>
+      </div>
+      <div class="m-wait" data-m-wait hidden>
+        <p class="m-wait-line"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span> You said hi. Waiting for <b data-m-name2>sunflower_seeker</b>…</p>
+      </div>
+      <p class="flow-note" data-m-fade></p>
+    </section>
+
+    <!-- 6b. NOT MY VIBE -->
+    <section class="screen" data-screen="passed" hidden>
+      <svg class="flow-heart" viewBox="0 0 40 36" aria-hidden="true"><use href="#heart"/></svg>
+      <h1>No worries. They'll never know.</h1>
+      <p class="flow-lede">Your wish rolls over. You'll be matched with someone new at <b data-p-when>11:11 PM</b>.</p>
+      <div class="flow-actions">
+        <button class="btn btn-ink btn-big" type="button" data-p-back>Okay</button>
+      </div>
+    </section>
+
+    <!-- 7. THE CHAT -->
+    <section class="screen chat-screen" data-screen="chat" hidden>
+      <header class="chat-top">
+        <span class="pfp pfp-sm" aria-hidden="true"><svg viewBox="-30 -70 60 70"><use href="#person" style="--shirt:#B9E06A;--pants:#3C3552;--hair:#4A2E22"/></svg></span>
+        <div class="chat-who">
+          <h1 class="chat-name" data-c-name>sunflower_seeker</h1>
+          <p class="chat-sub" data-c-sub>Matched at 11:11 PM</p>
+        </div>
+        <button class="chat-report" type="button" data-report>Report</button>
+      </header>
+      <div class="thread" data-thread aria-live="polite" aria-label="Chat"></div>
+      <p class="blocked" data-blocked hidden>Numbers, handles and links are hidden to keep you both safe.</p>
+      <form class="composer" data-composer>
+        <label class="vh" for="msg">Message</label>
+        <input id="msg" type="text" placeholder="Say something nice" autocomplete="off" enterkeyhint="send">
+        <button class="btn btn-ink" type="submit">Send</button>
+      </form>
+      <dialog class="sheet" data-report-sheet>
+        <h2>Report <span data-r-name>sunflower_seeker</span>?</h2>
+        <p>We'll review this chat. They won't know it was you, and you won't see them again.</p>
+        <div class="flow-actions">
+          <button class="btn btn-ink btn-big" type="button" data-r-yes>Report and leave</button>
+          <button class="btn btn-line btn-big" type="button" data-r-no>Cancel</button>
+        </div>
+      </dialog>
+    </section>
+
+    <p class="preview-note">Preview: accounts and answers stay on this device for now. Nothing is sent to a server yet.</p>
+  </main>
+
+  <script src="common.js?v=5"></script>
+  <script src="wish.js?v=11"></script>
+</body>
+</html>
