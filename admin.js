@@ -138,16 +138,27 @@
     if (B) B = people.find((p) => p.user_id === B.user_id) || null;
     render();
 
-    const { data: made } = await sb.from("matches").select("*").eq("reveal_at", s.iso).order("created_at", { ascending: false });
+    // this 11:11's matches, plus any revealed in the last 12 hours (so early reveals stay visible)
+    const since = new Date(Date.now() - 12 * 3600e3).toISOString(), now = new Date().toISOString();
+    const { data: made } = await sb.from("matches").select("*")
+      .or(`reveal_at.eq.${s.iso},and(reveal_at.gte.${since},reveal_at.lte.${now})`)
+      .order("created_at", { ascending: false });
     const hs = await handles((made || []).flatMap((m) => [m.a, m.b]));
     $("[data-made]").replaceChildren(...(made || []).map((m) => {
       const li = el("li", "made-row");
       li.append(el("span", "", `${hs[m.a]?.handle || "?"} + ${hs[m.b]?.handle || "?"}`), el("span", "p-meta", m.reasons.join(" · ")));
       if (new Date(m.reveal_at) > new Date()) {
+        const reveal = el("button", "btn btn-line", "Reveal now");
+        reveal.type = "button";
+        reveal.title = "Show this match to both people right away instead of at 11:11";
+        reveal.addEventListener("click", async () => {
+          if (!confirm(`Show this match to ${hs[m.a]?.handle} and ${hs[m.b]?.handle} right now?`)) return;
+          try { await SB.rpc("admin_reveal_now", { p_match: m.id }); load(); } catch (err) { alert(err.message); }
+        });
         const undo = el("button", "btn btn-line", "Undo");
         undo.type = "button";
         undo.addEventListener("click", async () => { try { await SB.rpc("undo_match", { p_match: m.id }); load(); } catch (err) { alert(err.message); } });
-        li.append(undo);
+        li.append(reveal, undo);
       } else {
         li.append(el("span", "p-score", m.status));
       }
